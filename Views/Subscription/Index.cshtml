@@ -1,0 +1,82 @@
+@model IEnumerable<ButceVeAbonelik.Models.Subscription>
+
+@{
+    ViewData["Title"] = "Aboneliklerim";
+}
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">Yeni Abonelik Ekle</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Platform Adı</label>
+                        <input type="text" name="Name" class="form-control" placeholder="Örn: Netflix, Spotify" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Aylık Ücret (₺)</label>
+                        <input type="number" step="0.01" name="MonthlyFee" class="form-control" placeholder="0.00" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Yenilenme Günü (1-31)</label>
+                        <input type="number" name="RenewalDay" class="form-control" min="1" max="31" placeholder="Örn: 15" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Mevcut Abonelikler</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Platform</th>
+                            <th>Yenilenme Günü</th>
+                            <th>Durum</th>
+                            <th class="text-end">Aylık Ücret</th>
+                            <th class="text-center">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Henüz hiç abonelik eklenmemiş.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle fw-bold">@item.Name</td>
+                                    <td class="align-middle">Her ayın @item.RenewalDay. günü</td>
+                                    <td class="align-middle">
+                                        <span class="badge bg-success">Aktif</span>
+                                    </td>
+                                    <td class="text-end text-primary fw-bold align-middle">₺ @item.MonthlyFee.ToString("N2")</td>
+                                    <td class="text-center align-middle">
+                                        <form asp-action="Delete" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Bu aboneliği iptal etmek/silmek istediğinize emin misiniz?');">Sil</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

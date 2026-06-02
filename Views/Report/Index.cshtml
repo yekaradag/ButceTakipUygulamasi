@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "Raporlar";
+}
+
+<div class="row mt-4">
+    <div class="col-md-8 mx-auto">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0">Kategori Bazlı Harcama Dağılımı</h5>
+            </div>
+            <div class="card-body">
+                <canvas id="expenseChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    // Controller'dan gelen C# verilerini JavaScript dizilerine dönüştürüyoruz
+    const labels = @Html.Raw(Json.Serialize(ViewBag.Labels));
+    const data = @Html.Raw(Json.Serialize(ViewBag.Totals));
+
+    // Grafiğin çizileceği elementi seçiyoruz
+    const ctx = document.getElementById('expenseChart').getContext('2d');
+    
+    // Yeni bir Chart (Grafik) nesnesi oluşturuyoruz
+    new Chart(ctx, {
+        type: 'doughnut', // Pasta grafiği için 'pie', sütun grafiği için 'bar' yapabilirsin
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Toplam Harcama (₺)',
+                data: data,
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)', // Kırmızı
+                    'rgba(54, 162, 235, 0.8)', // Mavi
+                    'rgba(255, 206, 86, 0.8)', // Sarı
+                    'rgba(75, 192, 192, 0.8)', // Turkuaz
+                    'rgba(153, 102, 255, 0.8)' // Mor
+                ],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                }
+            }
+        }
+    });
+</script>

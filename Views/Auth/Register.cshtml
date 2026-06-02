@@ -1,0 +1,45 @@
+@{
+    Layout = null; // Üst menüyü gizle
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-dark d-flex align-items-center" style="height: 100vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card shadow-lg border-0 rounded-lg mt-5">
+                    <div class="card-header bg-success text-white text-center">
+                        <h3 class="font-weight-light my-2">Yeni Hesap Oluştur</h3>
+                    </div>
+                    <div class="card-body">
+                        @if (ViewBag.Error != null)
+                        {
+                            <div class="alert alert-danger text-center">@ViewBag.Error</div>
+                        }
+                        <form asp-action="Register" method="post">
+                            <div class="mb-3">
+                                <label class="small mb-1">Kullanıcı Adı</label>
+                                <input class="form-control py-4" name="username" type="text" placeholder="Kullanıcı adınızı belirleyin" required />
+                            </div>
+                            <div class="mb-3">
+                                <label class="small mb-1">Şifre</label>
+                                <input class="form-control py-4" name="password" type="password" placeholder="Şifrenizi belirleyin" required />
+                            </div>
+                            <div class="d-grid gap-2 mt-4 mb-0">
+                                <button type="submit" class="btn btn-success btn-block">Kayıt Ol</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="card-footer text-center">
+                        <div class="small"><a asp-action="Login" class="text-decoration-none">Zaten hesabın var mı? Giriş Yap!</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

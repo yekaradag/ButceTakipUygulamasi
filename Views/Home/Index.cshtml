@@ -1,0 +1,102 @@
+﻿@model IEnumerable<ButceVeAbonelik.Models.Expense>
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-danger shadow-sm h-100">
+                <div class="card-header">Bu Ayki Toplam Gider</div>
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h2 class="card-title mb-0">₺ @ViewBag.MonthlyExpenses.ToString("N2")</h2>
+                    <small class="mt-2 text-white-50">Market, fatura ve diğer tüm harcamalar.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-white bg-primary shadow-sm h-100">
+                <div class="card-header">Aylık Abonelik Gideri</div>
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h2 class="card-title mb-0">₺ @ViewBag.TotalSubscriptionCost.ToString("N2")</h2>
+                    <small class="mt-2 text-white-50">Aktif dijital platform ödemeleriniz.</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-dark bg-warning shadow-sm h-100">
+                <div class="card-header">Yaklaşan Abonelikler</div>
+                <div class="card-body d-flex flex-column justify-content-center">
+                    <h2 class="card-title mb-0">@ViewBag.UpcomingSubscriptions Ödeme</h2>
+                    <small class="mt-2 text-dark-50">Önümüzdeki 7 gün içindeki yenilemeler.</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-3">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Son 5 Harcama</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Açıklama</th>
+                                <th>Kategori</th>
+                                <th class="text-end">Tutar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (!Model.Any())
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">Henüz hiç harcama eklenmemiş.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td class="align-middle">@item.Date.ToString("dd.MM.yyyy")</td>
+                                        <td class="align-middle">@item.Title</td>
+                                        <td class="align-middle"><span class="badge bg-secondary">@item.Category</span></td>
+                                        <td class="text-end text-danger fw-bold align-middle">-₺ @item.Amount.ToString("N2")</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">Hızlı İşlemler</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <a asp-controller="Expense" asp-action="Index" class="btn btn-outline-danger btn-lg shadow-sm">
+                            Yeni Harcama Ekle
+                        </a>
+                        <a asp-controller="Subscription" asp-action="Index" class="btn btn-outline-primary btn-lg shadow-sm">
+                            Abonelikleri Yönet
+                        </a>
+                        <a asp-controller="Target" asp-action="Index" class="btn btn-outline-success btn-lg shadow-sm">
+                            Hedefleri Görüntüle
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

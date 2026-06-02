@@ -1,0 +1,85 @@
+@model IEnumerable<ButceVeAbonelik.Models.Expense>
+
+@{
+    ViewData["Title"] = "Harcamalarım";
+}
+
+<div class="row mt-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-danger text-white">
+                <h5 class="mb-0">Yeni Harcama Ekle</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Harcama Adı</label>
+                        <input type="text" name="Title" class="form-control" placeholder="Örn: Market Alışverişi" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tutar (₺)</label>
+                        <input type="number" step="0.01" name="Amount" class="form-control" placeholder="0.00" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kategori</label>
+                        <select name="Category" class="form-select">
+                            <option value="Gıda">Gıda & Market</option>
+                            <option value="Fatura">Fatura</option>
+                            <option value="Eğlence">Eğlence & Dışarı</option>
+                            <option value="Ulaşım">Ulaşım</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100">Kaydet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-white">
+                <h5 class="mb-0">Geçmiş Harcamalar</h5>
+            </div>
+            <div class="card-body p-0">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Tarih</th>
+                            <th>Harcama Adı</th>
+                            <th>Kategori</th>
+                            <th class="text-end">Tutar</th>
+                            <th class="text-center">İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (!Model.Any())
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Henüz hiç harcama eklenmemiş.</td>
+                            </tr>
+                        }
+                        else
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle">@item.Date.ToString("dd.MM.yyyy")</td>
+                                    <td class="align-middle">@item.Title</td>
+                                    <td class="align-middle"><span class="badge bg-secondary">@item.Category</span></td>
+                                    <td class="text-end text-danger fw-bold align-middle">-₺ @item.Amount.ToString("N2")</td>
+                                    <td class="text-center align-middle">
+                                        <form asp-action="Delete" method="post" class="d-inline">
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Bu harcamayı silmek istediğinize emin misiniz?');">Sil</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
